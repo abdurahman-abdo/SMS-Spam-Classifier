@@ -1,10 +1,11 @@
 # SMS Spam Classifier
 
-This is an SMS Spam Classifier project as requested by the Elevvo Internship Level 2 (Intermediate) program tasks module. It uses data fetched from hugging face and trains the model to predict the likeliness of a message being a spam or ham (not-spam). The trained model is found in the model directory as `sms_classifier.joblib`.
+This SMS Spam Classifier trains a machine learning model on labeled data sourced from hugging face to predict the likelihood of a message being a spam or ham *(not-spam)*. The model's hyper parameters were carefully selected through multiple experiments, and the final output was saved using `joblib`.
 
 ## 1. Overview
-- What problem does this project address?
-- What does the classifier do?
+The SMS Classifier is a spam detection tool designed to reduce susceptibility to spam across messaging and social platforms. You can easily import it into your project to evaluate and flag any text as spam (see **[Section 7: Usage](#7-usage)** for setup and integration steps).
+
+**Disclaimer:** This model was trained on a relatively small dataset, and its predicted spam scores shouldn't be relied upon as a standalone indicator of spam. Cross-referencing results with additional models is strongly recommended.
 
 ## 2. Project Objectives
 - What did the project demonstrate?
