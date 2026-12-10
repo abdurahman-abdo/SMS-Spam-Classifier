@@ -3,7 +3,7 @@
 This SMS Spam Classifier trains a machine learning model on labeled data sourced from hugging face to predict the likelihood of a message being a spam or ham *(not-spam)*. The model's hyper parameters were carefully selected through multiple experiments, and the final output was saved using `joblib`.
 
 ## 1. Overview
-The SMS Classifier is a spam detection tool designed to reduce susceptibility to spam across messaging and social platforms. You can easily import it into your project to evaluate and flag any text as spam (see **[Section 7: Usage](#7-usage)** for setup and integration steps).
+The SMS Classifier is a spam detection tool designed to reduce susceptibility to spam across messaging and social platforms. You can easily import it into your project to evaluate and flag any text as spam (see **[Section 6: Usage](#6-usage)** for setup and integration steps).
 
 This model was built using scikit-learn, but the whole scikit-learn implementation was first built from scratch by Python and NumPy to better understand the architecture, mathematical foundations, and underlying principles of both TF-IDF vectorization and logistic regression (see `notebooks/basics.ipynb`).
 
@@ -11,12 +11,12 @@ This model was built using scikit-learn, but the whole scikit-learn implementati
 
 ## 2. Project Structure
 Purposes of the important files and directories:
-- `basics.ipynb`
-- `tests.ipynb`
-- `model.ipynb`
-- `model/`
-- `data/`
-- `requirements.txt`
+- `notebooks/basics.ipynb` -> Pure Python and NumPy implementation of the spam classifier model which achieved strong baseline accuracy, precision, and recall scores.
+- `notebooks/tests.ipynb` -> Hyperparameter tuning notebook to test which of the models would perform best on unseen data from Scikit-learn based models. Final regularization and ngram range values were chosen based on the finding of this notebook.
+- `notebooks/model.ipynb` -> Main notebook for the model's training, validation, and testing.
+- `model/sms_classifier.joblib` -> Serialized model saved via joblib which was developed in `model.ipynb`.
+- `data/sms-spam-collection.csv` -> Training dataset; see `data/README.md` for source attribution.
+- `requirements.txt` -> List of direct and indirect dependencies to recreate the project environment (see **[Section 5: Installation and Setup](#5-installation-and-setup)**).
 
 ## 3. Methodology
 
