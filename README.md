@@ -3,7 +3,7 @@
 This SMS Spam Classifier trains a machine learning model on labeled data sourced from hugging face to predict the likelihood of a message being a spam or ham *(not-spam)*. The model's hyper parameters were carefully selected through multiple experiments, and the final output was saved using `joblib`.
 
 ## 1. Overview
-The SMS Classifier is a spam detection tool designed to reduce susceptibility to spam across messaging and social platforms. You can easily import it into your project to evaluate and flag any text as spam <!-- (see **[Section 6: Usage](#6-usage)** for model usage steps) -->.
+The SMS Classifier is a spam detection tool designed to reduce susceptibility to spam across messaging and social platforms. You can easily import it into your project to evaluate and flag any text as spam (see **[Section 6: Usage](#6-usage)** for model usage steps).
 
 This model was built using scikit-learn, but the whole scikit-learn implementation was first built from scratch by Python and NumPy to better understand the architecture, mathematical foundations, and underlying principles of both TF-IDF vectorization and logistic regression (see `notebooks/basics.ipynb`).
 
@@ -74,11 +74,48 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-<!-- ## 6. Usage
-Explanation on how someone can load the saved model and make a prediction.
+## 6. Usage
+**Step 1:** Load the model using joblib
+```python
+trained_model = joblib.load("../models/sms_classifier.joblib")
+```
+**Step 2:** Prepare your test data as any form of array (pandas series, numpy array, python list)
+```python
+dataset = [
+    # Spam samples
+    "CONGRATULATIONS! You've been selected to receive a £2000 reward. Call 09012345678 now to claim your prize. T&C apply.",
+    "URGENT! Your mobile number qualifies for a FREE smartphone upgrade. Reply YES to activate your offer. Limited time only!",
+    "Win a luxury weekend getaway! Text HOLIDAY to 87654 now. Entry costs £1.50 per message. 18+ only.",
+    "Your ringtone subscription is now active. You will be charged £4.50 per week. Reply STOP to unsubscribe.",
+    
+    # Ham samples
+    "Hey, are you still coming over this evening? Let me know when you leave.",
+    "I finished the assignment yesterday. Just need to review it before submitting.",
+    "Sorry, my phone was on silent. I'll call you back when I get home.",
+    "Did you remember to bring the documents we discussed yesterday?",
+    "Haha that's exactly what I was thinking! Anyway, see you tomorrow morning."
+]
+```
+
+**Step 3:** Make model prediction
+```python
+trained_model.predict(dataset)
+```
+
+And read the output: (1 - spam, 0 - ham)
+***Note:*** *the output will keep the respective order of the samples in the dataset*
+```python
+array([1, 1, 1, 1, 0, 0, 0, 0, 0])
+```
 
 ## 7. Technologies Used
-List of the main libraries and tools used.
+- Python
+- Numpy
+- Pandas
+- Scikit-learn
+- Joblib
+- Jupyter notebook
+- re (regular expression)
 
-## 8. Acknowledgements and Dataset
+<!-- ## 8. Acknowledgements and Dataset
 Credit the dataset source and any relevant references. -->
