@@ -33,13 +33,19 @@ A baseline classifier was first developed from-scratch in Python using the under
 The main parameters tested were ngram range and regularization strength. Results were compared based on training, validation, and test accuracy alongside F1 score. Relying on accuracy alone can be misleading since it only tells us how much the model succeeds when classifying a message as a spam but doesn't account for missed spams (false negatives).
 Precision tells us how many true spams were from the messages the model predicted as spam, recall tells us how many spams the model identified from messages that were actually spam, and an F1 score summarizes both as their harmonic mean.
 
-<!-- ## 4. Model Evaluation
-- Which evaluation metrics were used?
-- What were the final results?
-- What did the confusion matrix reveal?
-- What were the model's limitations?
+## 4. Model Evaluation
+The model was evaluated based on accuracy, precision, recall, and F1 score across validation, and testing sets. As stated in the previous sections, different models were compared and evaluated before choosing the current one. The final performance metrics for the selected model are summarized below:
 
-## 5. Installation and Setup
+|  | Validation | Testing |
+| --- | :---: | :---: |
+| Accuracy | 98.21% | 98.47% |
+| Precision | 0.97 | 0.98 |
+| Recall | 0.95 | 0.95 |
+| F1 Score | 0.96 | 0.97 |
+
+>**Key Limitation:** Because the model was trained on a limited dataset, it may misclassify messages that have patterns not represented in the training data.
+
+<!-- ## 5. Installation and Setup
 Explanation on how someone can install the dependencies and prepare the project locally.
 
 ## 6. Usage
