@@ -16,7 +16,7 @@ Purposes of the important files and directories:
 - `notebooks/model.ipynb` -> Main notebook for the model's training, validation, and testing.
 - `model/sms_classifier.joblib` -> Serialized model saved via joblib which was developed in `model.ipynb`.
 - `data/sms-spam-collection.csv` -> Training dataset; see `data/README.md` for source attribution.
-- `requirements.txt` -> List of direct and indirect dependencies to recreate the project environment <!-- (see **[Section 5: Installation and Setup](#5-installation-and-setup)** for setup configuration steps) -->.
+- `requirements.txt` -> List of direct and indirect dependencies to recreate the project environment (see **[Section 5: Installation and Setup](#5-installation-and-setup)** for setup configuration steps).
 
 ## 3. Methodology
 
@@ -45,10 +45,36 @@ The model was evaluated based on accuracy, precision, recall, and F1 score acros
 
 >**Key Limitation:** Because the model was trained on a limited dataset, it may misclassify messages that have patterns not represented in the training data.
 
-<!-- ## 5. Installation and Setup
-Explanation on how someone can install the dependencies and prepare the project locally.
+## 5. Installation and Setup
+**Prerequisites:** Python 3.12 or above, git, and pip
+#### **Steps:** 
+**1. Clone the repo:**
+```bash
+git clone https://github.com/abdurahman-abdo/SMS-Spam-Classifier.git
+cd SMS-Spam-Classifier
+```
+**2. Create and activate virtual environment**
 
-## 6. Usage
+Windows:
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+```
+
+Linux:
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+**3. Install dependencies**
+
+```bash
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+<!-- ## 6. Usage
 Explanation on how someone can load the saved model and make a prediction.
 
 ## 7. Technologies Used
