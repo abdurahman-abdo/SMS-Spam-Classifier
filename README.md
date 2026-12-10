@@ -3,7 +3,7 @@
 This SMS Spam Classifier trains a machine learning model on labeled data sourced from hugging face to predict the likelihood of a message being a spam or ham *(not-spam)*. The model's hyper parameters were carefully selected through multiple experiments, and the final output was saved using `joblib`.
 
 ## 1. Overview
-The SMS Classifier is a spam detection tool designed to reduce susceptibility to spam across messaging and social platforms. You can easily import it into your project to evaluate and flag any text as spam (see **[Section 6: Usage](#6-usage)** for model usage steps).
+The SMS Classifier is a spam detection tool designed to reduce susceptibility to spam across messaging and social platforms. You can easily import it into your project to evaluate and flag any text as spam <!-- (see **[Section 6: Usage](#6-usage)** for model usage steps) -->.
 
 This model was built using scikit-learn, but the whole scikit-learn implementation was first built from scratch by Python and NumPy to better understand the architecture, mathematical foundations, and underlying principles of both TF-IDF vectorization and logistic regression (see `notebooks/basics.ipynb`).
 
@@ -16,23 +16,24 @@ Purposes of the important files and directories:
 - `notebooks/model.ipynb` -> Main notebook for the model's training, validation, and testing.
 - `model/sms_classifier.joblib` -> Serialized model saved via joblib which was developed in `model.ipynb`.
 - `data/sms-spam-collection.csv` -> Training dataset; see `data/README.md` for source attribution.
-- `requirements.txt` -> List of direct and indirect dependencies to recreate the project environment (see **[Section 5: Installation and Setup](#5-installation-and-setup)** for setup configuration steps).
+- `requirements.txt` -> List of direct and indirect dependencies to recreate the project environment <!-- (see **[Section 5: Installation and Setup](#5-installation-and-setup)** for setup configuration steps) -->.
 
 ## 3. Methodology
 
 ### 3.1 Data Preparation
-How was the dataset prepared and what preprocessing was performed.
+The data was simply downloaded from the [codesignal/sms-spam-collection repository](https://huggingface.co/datasets/codesignal/sms-spam-collection) on HuggingFace and contains two columns: `message` and `label`. The labels consist of the classes `spam` and `ham`, and were mapped to `1` and `0`, respectively, for numerical model training.
 
 ### 3.2 Text Representation
-How was TF-IDF used to convert text into numerical features.
+The dataset was first split into two, training and test sets, and the training dataset was further split into training and validation datasets. The aim of doing so was to produce a model that does well on unseen data. The messages were then transformed to TF-IDF vectors using both unigram and bigram tokenization for better model generalization. To avoid data leakage, inverse document frequency (IDF) weights were computed on the training data only and applied consistently to validation, test, and any new incoming messages.
 
 ### 3.3 Model Development
-My from-scratch implementation and Scikit-learn implementation.
+A baseline classifier was first developed from-scratch in Python using the underlying mathematical operations to vectorize the messages, classify the TF-IDF vectors, train the model, and validate and test it. After achieving good accuracy, precision, and recall, the workflow was re-implemented in scikit-learn where hyperparameters were tuned iteratively to decide upon the best fit.
 
 ### 3.4 Hyperparameter Experiments
-What parameters were tested, how were configurations compared, and how was the final model selected.
+The main parameters tested were ngram range and regularization strength. Results were compared based on training, validation, and test accuracy alongside F1 score. Relying on accuracy alone can be misleading since it only tells us how much the model succeeds when classifying a message as a spam but doesn't account for missed spams (false negatives).
+Precision tells us how many true spams were from the messages the model predicted as spam, recall tells us how many spams the model identified from messages that were actually spam, and an F1 score summarizes both as their harmonic mean.
 
-## 4. Model Evaluation
+<!-- ## 4. Model Evaluation
 - Which evaluation metrics were used?
 - What were the final results?
 - What did the confusion matrix reveal?
@@ -48,4 +49,4 @@ Explanation on how someone can load the saved model and make a prediction.
 List of the main libraries and tools used.
 
 ## 8. Acknowledgements and Dataset
-Credit the dataset source and any relevant references.
+Credit the dataset source and any relevant references. -->
