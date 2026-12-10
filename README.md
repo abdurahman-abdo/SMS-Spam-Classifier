@@ -117,5 +117,9 @@ array([1, 1, 1, 1, 0, 0, 0, 0, 0])
 - Jupyter notebook
 - re (regular expression)
 
-<!-- ## 8. Acknowledgements and Dataset
-Credit the dataset source and any relevant references. -->
+## 8. Acknowledgements
+#### Data set source:
+**project_title:** SMS Spam Collection
+**dataset:** sms-spam-collection.csv
+**license:** cc-by-4.0
+**original_link:** https://huggingface.co/datasets/codesignal/sms-spam-collection
